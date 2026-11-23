@@ -25,7 +25,6 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   let session = await getServerSession(authOptions);
   console.log(session);
-  console.log("test");
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>

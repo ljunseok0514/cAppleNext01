@@ -16,27 +16,23 @@ export default function ListItem({ result, session }) {
             <Link href={`/edit/${result[i]._id}`} className="edit">
               수정
             </Link>
-            {session && session.user?.email == result[i].author ? (
-              <button
-                className="list-btn"
-                onClick={(e) => {
-                  // fetch("/api/post/delete", {
-                  //   method: "DELETE",
-                  //   body: result[i]._id,
-                  // }).then(() => {
-                  //   e.target.parentElement.style.opacity = 0;
-                  //   setTimeout(() => {
-                  //     e.target.parentElement.style.display = "none";
-                  //   }, 1000);
-                  // });
-                  fetch(`/api/abc/${result[i]._id}`);
-                }}
-              >
-                🗑️
-              </button>
-            ) : (
-              ""
-            )}
+            <button
+              className="list-btn"
+              onClick={(e) => {
+                fetch("/api/post/delete", {
+                  method: "DELETE",
+                  body: result[i]._id,
+                }).then(() => {
+                  e.target.parentElement.style.opacity = 0;
+                  setTimeout(() => {
+                    e.target.parentElement.style.display = "none";
+                  }, 1000);
+                });
+                //   fetch(`/api/abc/${result[i]._id}`);
+              }}
+            >
+              🗑️
+            </button>
           </div>
         );
       })}
