@@ -14,8 +14,7 @@ export default async function handler(요청, 응답) {
       .collection("post")
       .findOne({ _id: new ObjectId(요청.body) });
 
-    if (찾은거.author == session.user.email || session.user.canDelete) {
-      console.log("false");
+    if (찾은거.author == session.user.email || session.user.role) {
       let result = await db
         .collection("post")
         .deleteOne({ _id: new ObjectId(요청.body) });

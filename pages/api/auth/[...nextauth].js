@@ -34,7 +34,7 @@ export const authOptions = {
         }
         const pwcheck = await bcrypt.compare(
           credentials.password,
-          user.password,
+          user.password
         );
         if (!pwcheck) {
           console.log("비번틀림");
@@ -59,6 +59,7 @@ export const authOptions = {
         token.user = {};
         token.user.name = user.name;
         token.user.email = user.email;
+        token.user.role = user.role;
       }
       return token;
     },
