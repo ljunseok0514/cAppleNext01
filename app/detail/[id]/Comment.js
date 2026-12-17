@@ -19,7 +19,7 @@ export default function Comment(props) {
             method: "POST",
             body: JSON.stringify({
               comment: comment,
-              _id: props._id,
+              parent: props._id,
             }),
           });
         }}
